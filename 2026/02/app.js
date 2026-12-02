@@ -34,46 +34,13 @@ const partOne = (input) => {
     return currPos;
 };
 
-const getCounts = (ids) => {
-    return ids.reduce((counts, id) => {
-        if (counts[id] === undefined) {
-            counts[id] = 1;
-        } else {
-            counts[id]++;
-        }
-        return counts;
-    }, {});
-};
-
-const findBiggestMove = (counts, currIndex) => {
-    let biggestMove = 0;
-    let biggestId = '';
-    for (const [id, count] of Object.entries(counts)) {
-        if (count === 0) {
-            continue;
-        }
-        const newIndex = Number(id);
-        const distance = getDistance(currIndex, newIndex);
-        if (distance > biggestMove) {
-            biggestMove = distance;
-            biggestId = id;
-        }
-    }
-    return { id: Number(biggestId), move: biggestMove };
-};
-
 const partTwo = (input) => {
-    const indices = getIndices(input);
-    const counts = getCounts(indices);
-    let currPos = 0;
-    let currIndex = 0;
-    for (const _ of indices) {
-        const { id, move } = findBiggestMove(counts, currIndex);
-        currPos = currPos + move;
-        currIndex = id;
-        counts[id]--;
-    }
-    return currPos;
+    const biggestOrder = 'rvbgyo';
+    const sorted = input
+        .split('')
+        .sort((a, b) => biggestOrder.indexOf(a) - biggestOrder.indexOf(b))
+        .join('');
+    return partOne(sorted);
 };
 
 assert.equal(partOne('obbvb'), 16);
