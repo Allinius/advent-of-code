@@ -12,7 +12,11 @@
                 "<node_internals>/**"
             ],
             "program": "${file}",
-            "cwd": "${fileDirname}"
+            "cwd": "${fileDirname}",
+            "windows": {
+                "runtimeExecutable": "fnm",
+                "runtimeArgs": ["exec", "--using", "26", "--", "node"]
+            },
         }
     ]
 }
