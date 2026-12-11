@@ -1,9 +1,6 @@
 const fs = require('fs');
 const assert = require('assert');
-const {
-    intervalUnion,
-    intervalIntersection,
-} = require('../../common/number-utils');
+const { intervalUnion } = require('../../common/number-utils');
 
 const manhattanDistance = (vec1, vec2) => {
     return Math.abs(vec2.x - vec1.x) + Math.abs(vec2.y - vec1.y);
@@ -52,10 +49,28 @@ const partOne = (sensors, y) => {
     const union = intervalUnion(intervals);
     const count = union.reduce(
         (sum, interval) => sum + (interval.end - interval.start),
-        0
+        0,
     );
 
     return count;
+};
+
+// originally called intervalIntersection, but that's not exactly what it does so I brought it back into this solution's file
+const intervalClip = (intervals) => {
+    intervals.sort((a, b) => a.start - b.start);
+    const result = [intervals[0]];
+    for (let i = 1; i < intervals.length; i++) {
+        const current = intervals[i];
+        const previous = result[result.length - 1];
+
+        if (current.start <= previous.end) {
+            previous.start = Math.max(previous.start, current.start);
+            previous.end = Math.min(previous.end, current.end);
+        } else {
+            result.push(current);
+        }
+    }
+    return result;
 };
 
 const partTwo = (sensors, maxCoord) => {
@@ -63,7 +78,7 @@ const partTwo = (sensors, maxCoord) => {
     for (let y = 0; y <= maxCoord; y++) {
         const intervals = getLineIntervals(sensors, y);
         const union = intervalUnion(intervals);
-        const intersection = intervalIntersection([...union, range]);
+        const intersection = intervalClip([...union, range]);
 
         let resX;
         if (intersection.length > 1) {

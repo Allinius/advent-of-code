@@ -15,20 +15,12 @@ const intervalUnion = (intervals) => {
 };
 
 const intervalIntersection = (intervals) => {
-    intervals.sort((a, b) => a.start - b.start);
-    const result = [intervals[0]];
-    for (let i = 1; i < intervals.length; i++) {
-        const current = intervals[i];
-        const previous = result[result.length - 1];
-
-        if (current.start <= previous.end) {
-            previous.start = Math.max(previous.start, current.start);
-            previous.end = Math.min(previous.end, current.end);
-        } else {
-            result.push(current);
-        }
+    if (intervals.length === 0) {
+        return null;
     }
-    return result;
+    const start = intervals.reduce((m, i) => Math.max(m, i.start), -Infinity);
+    const end = intervals.reduce((m, i) => Math.min(m, i.end), Infinity);
+    return start < end ? { start, end } : null;
 };
 
 const positiveModulo = (number, n) => {
